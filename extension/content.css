@@ -1,0 +1,95 @@
+/**
+ * CyberShield Content UI Styles
+ */
+
+#cybershield-banner {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483647; /* Max z-index */
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.cs-banner.cs-type-phishing {
+  background: rgba(255, 59, 59, 0.95);
+  border-bottom: 3px solid #FFD700;
+  color: white;
+}
+
+.cs-banner.cs-type-suspicious {
+  background: rgba(255, 140, 0, 0.95);
+  border-bottom: 3px solid #FFF;
+  color: white;
+}
+
+.cs-banner-content {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cs-banner-icon {
+  font-size: 24px;
+  animation: cs-pulse 1.5s infinite;
+}
+
+.cs-banner-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-banner-title {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.cs-banner-desc {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.cs-banner-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.cs-btn {
+  background: white;
+  color: #000;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.cs-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(0.9);
+}
+
+.cs-btn.secondary {
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes cs-pulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 0px #FFF); }
+  50% { transform: scale(1.2); filter: drop-shadow(0 0 10px #FFF); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 0px #FFF); }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="styles/tabs.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header>
+      <div class="logo-area">
+        <img src="icons/icon48.png" alt="CyberShield">
+        <div>
+          <h1>CYBER<span>SHIELD</span></h1>
+          <p class="status-text">INTEGRATED PROTECTION ENGINE</p>
+        </div>
+      </div>
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="status">STATUS</button>
+        <button class="tab-btn" data-tab="tools">TOOLS</button>
+        <button class="tab-btn" data-tab="logs">LOGS</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Status Tab -->
+      <section id="tab-status" class="tab-pane active">
+        <div class="risk-section">
+          <div class="gauge-container">
+            <svg viewBox="0 0 100 100" class="gauge">
+              <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
+              <circle id="gauge-progress" class="gauge-progress" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="risk-value">
+              <span id="score-num">0</span>
+              <small>RISK</small>
+            </div>
+          </div>
+          <div id="status-badge" class="badge safe">SECURE</div>
+        </div>
+
+        <div class="url-display">
+          <p id="current-url">Analyzing current tab...</p>
+        </div>
+
+        <div class="analysis-section">
+          <h3>REASONING ENGINE</h3>
+          <ul id="reasons-list">
+            <li class="loading">Shattering packet signatures...</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Tools Tab -->
+      <section id="tab-tools" class="tab-pane">
+        <div class="tool-card">
+          <h3>MANUAL URL SCAN</h3>
+          <div class="input-group">
+            <input type="text" id="manual-url-input" placeholder="Enter URL to analyze...">
+            <button id="scan-url-btn" class="cyber-btn-mini">SCAN</button>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <h3>EMAIL / TEXT ANALYZER</h3>
+          <textarea id="text-input" placeholder="Paste suspicious email content..."></textarea>
+          <button id="scan-text-btn" class="cyber-btn" style="width: 100%; margin-top: 10px;">ANALYZE CONTENT</button>
+        </div>
+
+        <div class="tool-card">
+          <h3>IMAGE / OCR SCAN</h3>
+          <div class="upload-zone" id="image-zone">
+            <span>UPLOAD SCREENSHOT</span>
+            <small>Simulation Mode</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logs Tab -->
+      <section id="tab-logs" class="tab-pane">
+        <h3>INTELLIGENCE HISTORY</h3>
+        <div id="history-list" class="history-container">
+          <!-- History items here -->
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <button id="simulate-btn" class="badge phishing" style="cursor: pointer; border: none; font-size: 8px;">SIMULATE THREAT</button>
+      <button id="shield-btn" class="badge safe" style="cursor: pointer; border: none; font-size: 8px;">OPEN SANDBOX</button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
